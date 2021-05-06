@@ -3,7 +3,7 @@ Here we will use ccls github project to verify the IDE environment.
 
 ### Get the gccIDE container
 
-Follow the instructions in [Quick Guide](../) section to setup the gccIDE container.
+Follow the instructions in [Quick Guide](../#quick-guide) section to setup the gccIDE container.
 
 ### Generate the compile_commands.json file
 
