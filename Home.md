@@ -1,6 +1,6 @@
 Welcome to the gccIDE wiki
 
-The difficult part of C/C++ language server is the compilation database, which records the project source code compile parameters. Different language server uses different project setup method (including compilation database). Different environment uses different project setup. Lucky, ccls and clangd share the concept of [Compilation database](https://sarcasm.github.io/notes/dev/compilation-database.html) in common.
+The difficult part of C/C++ language server is the compilation database, which records the project source code compile parameters. Different language server uses different project setup method (including compilation database). Different environment uses different project setup. Lucky, ccls and clangd share the concept of [Compilation database](https://sarcasm.github.io/notes/dev/compilation-database.html) in common. Also see [JSON Compilation Database Format Specification](https://clang.llvm.org/docs/JSONCompilationDatabase.html).
 
 In nature, it's not a flaw of C/C++ language server, The root cause is `"include hell"` or `"header hell"`, which is inherited by C/C++ language design. Golang and Java avoid this problem.
 
