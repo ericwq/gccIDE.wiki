@@ -3,11 +3,12 @@ Here we will use ccls github project to verify the IDE environment.
 
 ### Get the gccIDE container
 
-Follow the instructions in [Quick Guide](../#quick-guide) section to setup the gccIDE container.
+Follow the instructions in [Quick Guide](../#quick-guide) section to setup the gccIDE container. Don't forget to create the `proj-vol` volume.
 
 ### Generate the compile_commands.json file
 
 ```sh
+% cd ~/proj
 % git clone https://github.com/MaskRay/ccls.git
 % cd ccls
 % cmake -H. -BDebug -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
