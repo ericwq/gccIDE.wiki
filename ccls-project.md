@@ -1,12 +1,11 @@
-# ccls github project
 
 Here we will use ccls github project to verify the IDE environment.
 
-## Get the gccIDE container
+### Get the gccIDE container
 
 Follow the instructions in [Quick Guide](README.md) section to setup the gccIDE container.
 
-## Generate the compile_commands.json file
+### Generate the compile_commands.json file
 
 ```sh
 % git clone https://github.com/MaskRay/ccls.git
@@ -15,7 +14,7 @@ Follow the instructions in [Quick Guide](README.md) section to setup the gccIDE 
 % ln -s Debug/compile_commands.json .
 ```
 
-## Use the following .ccls file
+### Use the following .ccls file
 
 Copy and pase the following content into .ccls file.
 
@@ -35,7 +34,7 @@ clang
 /usr/include/llvm10/
 ```
 
-## Using the gccIDE
+### Using the gccIDE
 
 ```sh
 % pwd
@@ -43,5 +42,7 @@ clang
 % vi 
 ```
 
-- Use `ctrl-ww` to open the `main.cc` file.
+- Use `ctrl-ww` to choose the `main.cc` file. `Enter` to open it.
+- You need to wait some time to wait for the ccls parse the source file in the background.
+- Check `/tmp/ccls.log` to see the ccls log.
 - Now, you can test the code completion and find definition/declaration.
