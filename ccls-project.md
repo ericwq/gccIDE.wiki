@@ -17,7 +17,7 @@ Follow the instructions in [Quick Guide](../#quick-guide) section to setup the g
 
 ### Use the following .ccls file
 
-Copy and pase the following content into .ccls file.
+Copy and paste the following content into .ccls file.
 
 ```sh
 clang
