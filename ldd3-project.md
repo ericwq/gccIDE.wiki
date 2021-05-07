@@ -93,3 +93,18 @@ compile_commands.json  mmap.c                 scullc.h               scullc_unlo
 Now you can edit the any source file under `scullc` directory. You can also try `misc-modules` directory to repeat the above process.
 
 From the above example, Generate the `compile_commands.json` file with bear is easy.
+
+### insmod and rmmod
+
+When I tried to use Docker desktop for Mac to perform the insmod command, the docker kernel refused with the `"Invalid module format"` response. The root cause is: Kernel from which you build your kernel module and to which you are inserting module should be of same version.
+
+Docker desktop for Mac use kernel `5.10.25-linuxkit`, gccIDE is based on alpine 3.13, the kernel version is `5.10.29-0-lts` for package `linux-lts-dev`. Even you can build the kernel module in gccIDE. You can't install it in the docker environment. Their kernel version is simply different.
+
+The quick solution is:
+
+- Create an alpine instance in virtualbox. The alpine instance shares SOME directory with the native Mac OS X.
+- Use gccIDE container which share the same SOME directory with the native Mac OS X.
+- For development job, use gccIDE and SOME directory to access the source code.
+- For kernel install and remove job, use the alpine instance and SOME directory to access the kernel module.
+
+Now your can insmod and rmmod the kernel module you just developed.
