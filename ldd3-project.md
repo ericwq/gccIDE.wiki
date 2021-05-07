@@ -1,8 +1,12 @@
-LDD3 project
+Here we will use [ldd3](https://github.com/martinezjavier/ldd3) project to verify the IDE environment.
+
+### Get the gccIDE container
+
+Follow the instructions in [Quick Guide](../#quick-guide) section to setup the gccIDE container. Don't forget to create the `proj-vol` volume.
 
 ### Add the linux kernel source
 
-Please execute the following command with the root privilege.
+Please execute the following command with the root privilege. LDD3 project need kernel source tree to compile.
 
 ```sh
 # apk add linux-lts-dev
