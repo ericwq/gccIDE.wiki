@@ -8,6 +8,14 @@ Please execute the following command with the root privilege.
 # apk add linux-lts-dev
 ```
 
+### Get the project source
+
+```sh
+% cd ~/proj
+% git clone https://github.com/martinezjavier/ldd3.git
+% cd ldd3
+```
+
 ### export the KERNELDIR
 
 ```sh
