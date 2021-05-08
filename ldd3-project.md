@@ -106,7 +106,8 @@ Docker desktop for Mac use kernel `5.10.25-linuxkit`, gccIDE is based on alpine 
 The quick solution is:
 
 - Create an alpine instance in virtualbox. The alpine instance shares SOME directory with the native Mac OS X.
-- Use gccIDE container which share the same SOME directory with the native Mac OS X.
+  - See [VirtualBox shared folders](https://wiki.alpinelinux.org/wiki/VirtualBox_shared_folders)
+- Use gccIDE container which shares the same SOME directory with the native Mac OS X.
 - For development job, use gccIDE and SOME directory to access the source code.
 - For kernel install and remove job, use the alpine instance and SOME directory to access the kernel module.
 
