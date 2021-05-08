@@ -6,10 +6,13 @@ Follow the instructions in [Quick Guide](../#quick-guide) section to setup the g
 
 ### Add the linux kernel source
 
-Please execute the following command with the root privilege. LDD3 project need kernel source tree to compile.
+Please execute the following command with the root privilege.
+
+- LDD3 project need kernel source tree to compile, which is `linux-lts-dev`.
+- `musl-dev` and `linux-headers` package provides the header files required by make.
 
 ```sh
-# apk add linux-lts-dev
+# apk add linux-lts-dev musl-dev linux-headers
 ```
 
 ### Get the project source
