@@ -93,20 +93,49 @@ compile_commands.json  mmap.c                 scullc.h               scullc_unlo
 
 ### Edit source file
 
-Now you can edit the any source file under `scullc` directory. You can also try `misc-modules` directory to repeat the above process.
+Now you can edit any source file under `scullc` directory. You can also verify the Code completion, Find definition/declaration and Find references. Please repeat the above process for other directory to taste the language server support.
 
-From the above example, Generate the `compile_commands.json` file with bear is easy.
+From the above example, generating the `compile_commands.json` file with bear is easy.
+
+The `compile_commands.json` should be enough, In case you need, please copy and paste the following content into `.ccls` file in project root directory. Actually, the following parameters are extracted from `compile_commands.json` by myself.
+
+```txt
+gcc
+
+%h
+%c -std=gnu89
+-DMODULE
+-DCC_USING_FENTRY
+-D__KERNEL__
+-isystem
+/usr/lib/gcc/x86_64-alpine-linux-musl/10.2.1/include
+-I
+/lib/modules/5.10.29-0-lts/build/arch/x86/include
+-I
+/lib/modules/5.10.29-0-lts/build/arch/x86/include/generated
+-I
+/lib/modules/5.10.29-0-lts/build/include
+-I
+/lib/modules/5.10.29-0-lts/build/arch/x86/include/uapi
+-I
+/lib/modules/5.10.29-0-lts/build/arch/x86/include/generated/uapi
+-I
+/lib/modules/5.10.29-0-lts/build/include/uapi
+-I
+/lib/modules/5.10.29-0-lts/build/include/generated/uapi
+--gcc-toolchain=/usr
+```
 
 ### insmod and rmmod
 
 When I tried to use Docker desktop for Mac to perform the insmod command, the docker kernel refused with the `"Invalid module format"` response. The root cause is: Kernel from which you build your kernel module and to which you are inserting module should be of same version.
 
-Docker desktop for Mac use kernel `5.10.25-linuxkit`, gccIDE is based on alpine 3.13, the kernel version is `5.10.29-0-lts` for package `linux-lts-dev`. Even you can build the kernel module in gccIDE. You can't install it in the docker environment. Their kernel version is simply different.
+Docker desktop for Mac use kernel `5.10.25-linuxkit`, gccIDE is based on alpine 3.13, the kernel version is `5.10.29-0-lts` for package `linux-lts-dev`. Even you can build the kernel module in gccIDE. You can't install the new module in the docker environment. Their kernel version is simply different.
 
 The quick solution is:
 
 - Create an alpine instance in virtualbox. The alpine instance shares SOME directory with the native Mac OS X.
-  - See [VirtualBox shared folders](https://wiki.alpinelinux.org/wiki/VirtualBox_shared_folders)
+  - See [VirtualBox shared folders](https://wiki.alpinelinux.org/wiki/VirtualBox_shared_folders) for how to share directory in alpine instance.
 - Use gccIDE container which shares the same SOME directory with the native Mac OS X.
 - For development job, use gccIDE and SOME directory to access the source code.
 - For kernel install and remove job, use the alpine instance and SOME directory to access the kernel module.
