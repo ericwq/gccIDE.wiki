@@ -1,11 +1,11 @@
 
 Here we will use ccls github project to verify the IDE environment.
 
-### Get the gccIDE container
+#### Get the gccIDE container
 
 Follow the instructions in [Quick Guide](../#quick-guide) section to setup the gccIDE container. Don't forget to create the `proj-vol` volume.
 
-### Generate the compile_commands.json file
+#### Generate the compile_commands.json file
 
 ```sh
 % cd ~/proj
@@ -15,7 +15,7 @@ Follow the instructions in [Quick Guide](../#quick-guide) section to setup the g
 % ln -s Debug/compile_commands.json .
 ```
 
-### Use the following .ccls file
+#### Use the following .ccls file
 
 Copy and paste the following content into .ccls file.
 
@@ -35,7 +35,7 @@ clang
 /usr/include/llvm10/
 ```
 
-### Using the gccIDE
+#### Using the gccIDE
 
 ```sh
 % pwd
