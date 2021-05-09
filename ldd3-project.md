@@ -2,7 +2,7 @@ Here we will use [ldd3](https://github.com/martinezjavier/ldd3) project to verif
 
 - Compile ldd3 project on alpine 3.13.
 - Edit ldd3 project with gccIDE.
-- How to install/remove compiled module on alpine.
+- Install/remove compiled module on alpine.
 
 ## For those who wants to compile ldd3 project
 
@@ -164,9 +164,9 @@ gcc
 
 ## For those who want to install/remove the developed module
 
-If you want to insmod / rmmod the developed module in docker environment you will fail. You can edit/compile the kernel module in docker environment. Even your run docker with `docker run --privileged` options, you will fail again.
+If you want to insmod / rmmod the developed module in docker environment you will fail. You can edit/compile the kernel module in docker environment. But you can't install/remove modules in docker environment. Even your run docker with `docker run --privileged` options, you will fail again.
 
-When I tried to use Docker desktop for Mac to perform the insmod command, the docker kernel refused with the `"Invalid module format"`. The root cause is: Kernel from which you build your kernel module and to which you are inserting module should be of same version. See LDD3 Page 26 for more detail.
+When I tried to use Docker desktop for Mac to perform the insmod command, the docker kernel refused with the `"Invalid module format"`. The root cause is: the Kernel from which you build your kernel module and to which you are inserting module should be of the same version. See LDD3 Page 26 for more detail.
 
 Docker desktop for Mac use kernel `5.10.25-linuxkit`, gccIDE is based on alpine 3.13, the kernel version is `5.10.29-0-lts` for package `linux-lts-dev`. Even you can build the kernel module in gccIDE. You can't install the new module in the docker environment. Their kernel version is simply different.
 
