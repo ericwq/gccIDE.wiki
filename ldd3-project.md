@@ -101,11 +101,11 @@ If you want to edit the ldd3 project, please follow these steps. Remember the pr
 
 #### Get the gccIDE
 
-Follow the instructions in [Quick Guide](../#quick-guide) section to setup the gccIDE. Don't forget to create the `proj-vol` volume.
+Follow the instructions in [Quick Guide](../../#quick-guide) section to setup the gccIDE. Don't forget to create the `proj-vol` volume.
 
 #### Make with bear
 
-The following is the example to generate `compile_commands.json` for `scullc`. Here, bear will run make as usual and generate `compile_commands.json` in the current directory. See [here](/) to know more about `compile_commands.json`.
+The following is the example to generate `compile_commands.json` for `scullc`. Here, bear will run make as usual and generate `compile_commands.json` in the current directory. See [here](../) to know more about `compile_commands.json`.
 
 We also run `make clean` to clean the result. Here we only concern the generated `compile_commands.json` file.
 
