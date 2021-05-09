@@ -164,7 +164,7 @@ gcc
 
 ## For those who want to install/remove the developed module
 
-If you want to insmod / rmmod the developed module in docker environment you will fail. You can edit/compile the kernel module in docker environment. But you can't install/remove modules in docker environment. Even your run docker with `docker run --privileged` options, you will fail again.
+If you want to insmod / rmmod the developed module in docker environment you will fail. You can edit/compile the kernel module in docker environment. But you can't install/remove modules in docker environment. Even run docker with `docker run --privileged` options, you will fail again.
 
 When I tried to use Docker desktop for Mac to perform the insmod command, the docker kernel refused with the `"Invalid module format"`. The root cause is: the Kernel from which you build your kernel module and to which you are inserting module should be of the same version. See LDD3 Page 26 for more detail.
 
